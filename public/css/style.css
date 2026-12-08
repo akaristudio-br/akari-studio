@@ -55,24 +55,32 @@ a {
 
 .header-content {
   display: flex;
-  min-height: 82px;
+  min-height: 110px;
+  padding: 14px 0;
   align-items: center;
   justify-content: space-between;
   gap: 28px;
+  overflow: visible;
 }
 
 .brand {
-  display: inline-flex;
-  width: 135px;
-  overflow: hidden;
-  border-radius: 8px;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-start;
+  width: auto;
+  height: auto;
+  padding: 0;
+  overflow: visible;
   text-decoration: none;
 }
 
 .brand img {
-  width: 100%;
-  height: 58px;
-  object-fit: cover;
+  display: block;
+  width: auto;
+  height: 78px;
+  max-width: 100%;
+  object-fit: contain;
 }
 
 .main-nav {
@@ -503,20 +511,8 @@ h3 {
 @media (max-width: 480px) {
   .container {
     width: min(100% - 28px, 1120px);
-  }
-
-  .header-content {
-    min-height: 70px;
-  }
-
-  .brand {
-    width: 115px;
-  }
-
-  .brand img {
-    height: 50px;
-  }
-
+  
+}
   .header-whatsapp {
     padding: 9px 12px;
     font-size: 0.72rem;
