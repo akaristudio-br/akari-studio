@@ -1,138 +1,235 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <link rel="icon" type="image/png" href="assets/marca/favicon.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="assets/marca/favicon.png">
+
   <title>Produtos | Akari Studio</title>
+
+  <meta
+    name="description"
+    content="Conheça os porta-copos e marcadores de página da Akari Studio."
+  >
+
   <link rel="stylesheet" href="css/style.css">
+
   <style>
-    .catalogo { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
-    .catalogo h1 { text-align: center; font-weight: 300; letter-spacing: 2px; }
-    .catalogo .intro { text-align: center; opacity: .75; margin-bottom: 30px; }
-    .catalogo h2 { margin-top: 50px; font-weight: 300; letter-spacing: 1px; border-bottom: 1px solid #e6dcd8; padding-bottom: 8px; }
-    .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 24px; margin-top: 24px; }
-    .card { background: #fffaf7; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.06); display: flex; flex-direction: column; }
-    .card img.capa { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
-    .miniaturas { display: flex; gap: 6px; padding: 8px 14px 0; }
-    .miniaturas img { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; cursor: pointer; opacity: .65; border: 2px solid transparent; }
-    .miniaturas img.ativa, .miniaturas img:hover { opacity: 1; border-color: #e8cfd0; }
-    .card .info { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-    .card .nome { font-size: 1.05rem; margin: 0; }
-    .card .etiqueta { font-size: .75rem; opacity: .7; text-transform: uppercase; letter-spacing: 1px; }
-    .card .preco { font-weight: 600; }
-    .card .encomenda { font-size: .8rem; opacity: .7; }
-    .card a.pedir { margin-top: auto; text-align: center; padding: 10px; border-radius: 8px; background: #e8cfd0; color: #4a3a3a; text-decoration: none; }
-    .card a.pedir:hover { background: #dfbcbd; }
-  /* Menu principal */
-.site-header {
-  background: #fffaf7;
-  border-bottom: 1px solid #eadeda;
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-}
+    html { scroll-padding-top: 120px; }
 
-.navbar {
-  max-width: 1100px;
-  min-height: 76px;
-  margin: 0 auto;
-  padding: 12px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
+    /* Menu mobile (igual ao index) */
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: var(--brown);
+      font-size: 1.8rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
 
-.navbar-logo img {
-  width: 92px;
-  height: auto;
-  display: block;
-  border-radius: 4px;
-}
+    @media (max-width: 800px) {
+      .menu-toggle { display: block; }
 
-.nav-menu {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 22px;
-}
+      .main-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        margin: 0;
+        padding: 14px 20px 20px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+        background: var(--cream);
+        border-bottom: 1px solid var(--border);
+      }
 
-.nav-menu a {
-  color: #4a3a3a;
-  text-decoration: none;
-  font-size: .92rem;
-  transition: color .2s ease;
-}
+      .main-nav.aberto { display: flex; }
+      .main-nav a { padding: 12px 6px; font-size: 0.95rem; }
 
-.nav-menu a:hover {
-  color: #b78386;
-}
+      .header-content { min-height: 84px; gap: 14px; }
+      .brand img { height: 56px; }
+      .header-whatsapp { margin-left: auto; }
+    }
 
-.nav-menu .nav-whatsapp {
-  background: #e8cfd0;
-  padding: 10px 14px;
-  border-radius: 8px;
-}
+    /* Catálogo */
+    .catalogo { padding: 60px 0 90px; min-height: 60vh; }
 
-.nav-menu .nav-whatsapp:hover {
-  background: #dfbcbd;
-  color: #4a3a3a;
-}
+    .catalogo-topo { text-align: center; margin-bottom: 44px; }
+    .catalogo-topo h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin-bottom: 14px; }
+    .catalogo-topo p { max-width: 520px; margin: 0 auto; color: #6a5d59; }
 
-.menu-toggle {
-  display: none;
-  border: 0;
-  background: transparent;
-  color: #4a3a3a;
-  font-size: 1.8rem;
-  cursor: pointer;
-  padding: 4px 8px;
-}
+    .view[hidden] { display: none; }
 
-@media (max-width: 760px) {
-  .navbar {
-    min-height: 64px;
-  }
+    .titulo-view {
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      margin: 8px 0 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
 
-  .menu-toggle {
-    display: block;
-  }
+    .descricao-view { color: #6a5d59; margin-bottom: 26px; }
 
-  .nav-menu {
-    display: none;
-    position: absolute;
-    top: 64px;
-    left: 0;
-    right: 0;
-    padding: 18px 20px 22px;
-    background: #fffaf7;
-    border-bottom: 1px solid #eadeda;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4px;
-  }
+    .voltar {
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 18px;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--brown);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
 
-  .nav-menu.aberto {
-    display: flex;
-  }
+    .voltar:hover { background: var(--white); }
 
-  .nav-menu a {
-    padding: 12px 8px;
-  }
+    /* Cartões de escolha de categoria */
+    .escolhas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 10px;
+    }
 
-  .nav-menu .nav-whatsapp {
-    text-align: center;
-    margin-top: 6px;
-  }
-}
+    .escolha {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 200px;
+      padding: 28px;
+      border-radius: 20px;
+      color: var(--brown);
+      text-decoration: none;
+      transition: transform 0.2s ease;
+    }
+
+    .escolha:hover { transform: translateY(-5px); }
+    .escolha.rosa { background: var(--pink); }
+    .escolha.lavanda { background: var(--lavender); }
+    .escolha.verde { background: var(--green); }
+    .escolha.dourado { background: #ead9b0; }
+
+    .escolha .simbolo {
+      display: block;
+      margin-bottom: 22px;
+      font-family: Georgia, serif;
+      font-size: 2rem;
+    }
+
+    .escolha strong {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .escolha span.sub { font-size: 0.84rem; color: #665652; }
+
+    /* Grade de produtos */
+    .grade {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 22px;
+      margin-top: 24px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--white);
+    }
+
+    .card img.capa {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      background: var(--cream-dark);
+    }
+
+    .miniaturas { display: flex; gap: 6px; padding: 10px 16px 0; }
+
+    .miniaturas img {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      opacity: 0.6;
+      border: 2px solid transparent;
+    }
+
+    .miniaturas img.ativa,
+    .miniaturas img:hover { opacity: 1; border-color: var(--pink); }
+
+    .card .info {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 6px;
+      padding: 16px 18px 18px;
+    }
+
+    .card .nome { margin: 0; font-size: 1.05rem; }
+
+    .card .etiqueta {
+      color: #a67b45;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .card .preco { font-weight: 700; color: var(--brown); }
+    .card .encomenda { font-size: 0.78rem; color: #6a5d59; }
+
+    .card a.pedir {
+      margin-top: auto;
+      padding: 11px;
+      border-radius: 999px;
+      background: var(--brown);
+      color: var(--white);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+
+    .card a.pedir:hover { background: #392820; }
   </style>
 </head>
+
 <body>
   <header class="site-header">
-    <nav class="navbar" aria-label="Navegação principal">
-      <a class="navbar-logo" href="index.html" aria-label="Akari Studio - início">
-        <img src="assets/marca/logo_horizontal.png" alt="Akari Studio">
+    <div class="container header-content">
+      <a class="brand" href="index.html" aria-label="Página inicial da Akari Studio">
+        <img src="assets/marca/logo_horizontal.png?v=2" alt="Akari Studio">
+      </a>
+
+      <nav class="main-nav" id="menu-principal" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="produtos.html">Produtos</a>
+        <a href="index.html#sobre">Sobre a Akari</a>
+        <a href="index.html#como-comprar">Como comprar</a>
+        <a href="index.html#contato">Contato</a>
+      </nav>
+
+      <a
+        class="header-whatsapp"
+        href="https://wa.me/551151941220"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        WhatsApp
       </a>
 
       <button
@@ -140,62 +237,150 @@
         type="button"
         aria-label="Abrir menu"
         aria-expanded="false"
-        aria-controls="menu-principal">
+        aria-controls="menu-principal"
+      >
         ☰
       </button>
-
-      <div class="nav-menu" id="menu-principal">
-        <a href="index.html">Início</a>
-        <a href="produtos.html">Produtos</a>
-        <a href="index.html#sobre">Sobre a Akari</a>
-        <a href="index.html#como-comprar">Como comprar</a>
-        <a href="index.html#contato">Contato</a>
-        <a
-          class="nav-whatsapp"
-          href="https://wa.me/551151941220"
-          target="_blank"
-          rel="noopener">
-          WhatsApp
-        </a>
-      </div>
-    </nav>
+    </div>
   </header>
 
   <main class="catalogo">
-    <h1>Nossos Produtos</h1>
-    <p class="intro">Coasters e bookmarks feitos sob encomenda, com cuidado em cada detalhe.</p>
+    <div class="container">
+      <div class="catalogo-topo">
+        <span class="eyebrow">Catálogo</span>
+        <h1>Nossos Produtos</h1>
+        <p>
+          Porta-copos e marcadores de página feitos sob encomenda,
+          com cuidado em cada detalhe.
+        </p>
+      </div>
 
-    <h2>Coasters</h2>
-    <div class="grade" id="grade-coasters"></div>
+      <!-- TELA 1: Porta-copos ou Marcadores -->
+      <section class="view" data-view="">
+        <div class="escolhas">
+          <a class="escolha rosa" href="#porta-copos">
+            <span class="simbolo">桜</span>
+            <strong>Porta-copos</strong>
+            <span class="sub">Ver todos os porta-copos</span>
+          </a>
 
-    <h2>Bookmarks</h2>
-    <div class="grade" id="grade-bookmarks"></div>
+          <a class="escolha lavanda" href="#marcadores">
+            <span class="simbolo">栞</span>
+            <strong>Marcadores de página</strong>
+            <span class="sub">Natureza, personagens, sets e coleções</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- TELA 2: Porta-copos -->
+      <section class="view" data-view="porta-copos" hidden>
+        <a class="voltar" href="#">← Voltar</a>
+        <h2 class="titulo-view">Porta-copos</h2>
+        <div class="grade" id="grade-coasters"></div>
+      </section>
+
+      <!-- TELA 3: categorias de marcadores -->
+      <section class="view" data-view="marcadores" hidden>
+        <a class="voltar" href="#">← Voltar</a>
+        <h2 class="titulo-view">Marcadores de página</h2>
+        <p class="descricao-view">Escolha o tema que mais combina com você.</p>
+
+        <div class="escolhas">
+          <a class="escolha verde" href="#marcadores/natureza">
+            <span class="simbolo">森</span>
+            <strong>Natureza e paisagens</strong>
+            <span class="sub" id="qtd-natureza"></span>
+          </a>
+
+          <a class="escolha rosa" href="#marcadores/personagens">
+            <span class="simbolo">友</span>
+            <strong>Personagens</strong>
+            <span class="sub" id="qtd-personagens"></span>
+          </a>
+
+          <a class="escolha dourado" href="#marcadores/sets">
+            <span class="simbolo">光</span>
+            <strong>Sets e coleções</strong>
+            <span class="sub" id="qtd-sets"></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- TELAS 4, 5 e 6 -->
+      <section class="view" data-view="marcadores/natureza" hidden>
+        <a class="voltar" href="#marcadores">← Marcadores de página</a>
+        <h2 class="titulo-view">Natureza e paisagens</h2>
+        <div class="grade" id="grade-natureza"></div>
+      </section>
+
+      <section class="view" data-view="marcadores/personagens" hidden>
+        <a class="voltar" href="#marcadores">← Marcadores de página</a>
+        <h2 class="titulo-view">Personagens</h2>
+        <div class="grade" id="grade-personagens"></div>
+      </section>
+
+      <section class="view" data-view="marcadores/sets" hidden>
+        <a class="voltar" href="#marcadores">← Marcadores de página</a>
+        <h2 class="titulo-view">Sets e coleções</h2>
+        <div class="grade" id="grade-sets"></div>
+      </section>
+    </div>
   </main>
+
+  <footer class="site-footer" id="contato">
+    <div class="container footer-content">
+      <div>
+        <h2>Akari Studio</h2>
+        <p>Criações que iluminam pequenos momentos.</p>
+      </div>
+
+      <div class="footer-links">
+        <a
+          href="https://www.instagram.com/akaristudio.br/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Instagram
+        </a>
+
+        <a
+          href="https://wa.me/551151941220"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 Akari Studio. Todos os direitos reservados.</p>
+    </div>
+  </footer>
 
   <script>
     const WHATSAPP = "551151941220";
-    const menuToggle = document.querySelector(".menu-toggle");
-const menuPrincipal = document.querySelector("#menu-principal");
-
-menuToggle.addEventListener("click", function () {
-  const aberto = menuPrincipal.classList.toggle("aberto");
-
-  menuToggle.setAttribute("aria-expanded", aberto ? "true" : "false");
-  menuToggle.setAttribute(
-    "aria-label",
-    aberto ? "Fechar menu" : "Abrir menu"
-  );
-});
-
-menuPrincipal.querySelectorAll("a").forEach(function (link) {
-  link.addEventListener("click", function () {
-    menuPrincipal.classList.remove("aberto");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Abrir menu");
-  });
-});
     const PASTA = "assets/produtos/";
 
+    /* Menu mobile */
+    const menuToggle = document.querySelector(".menu-toggle");
+    const menuPrincipal = document.querySelector("#menu-principal");
+
+    menuToggle.addEventListener("click", function () {
+      const aberto = menuPrincipal.classList.toggle("aberto");
+      menuToggle.setAttribute("aria-expanded", aberto ? "true" : "false");
+      menuToggle.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+    });
+
+    menuPrincipal.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        menuPrincipal.classList.remove("aberto");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Abrir menu");
+      });
+    });
+
+    /* Produtos */
     const coasters = [
       { nome: "Autumn Japanese", preco: 49.392, imgs: ["coasters/autumn-japanese-coaster-mosaic.png"] },
       { nome: "Celestial", preco: 64.272, imgs: ["coasters/celestial1.jpg"] },
@@ -242,6 +427,33 @@ menuPrincipal.querySelectorAll("a").forEach(function (link) {
       { nome: "Zenitsu", preco: 7.776, imgs: ["bookmarks/zenitsu1.jpg"] }
     ];
 
+    const nomesSets = [
+      "Cherry blossom set",
+      "Floresta fantasia set",
+      "Hello Kitty set",
+      "Sakura set"
+    ];
+
+    const nomesPersonagens = [
+      "Bulbasauro", "Charmander", "Hello Kitty set", "Huntrix", "Itadori",
+      "Kuromi & Melody", "Megumi", "Nezuko (vazado)", "Nezuko", "Jujutsu Panda",
+      "Pikachu Batalha", "Pikachu Lightning", "Ryomen Sukuna", "Saja Boys",
+      "Satoru Gojo", "Squirtle", "Tanjiro chamas", "Totoro Gogh",
+      "Totoro rain leaf", "Zenitsu"
+    ];
+
+    const bookmarksSets = bookmarks.filter(function (p) {
+      return nomesSets.includes(p.nome);
+    });
+
+    const bookmarksPersonagens = bookmarks.filter(function (p) {
+      return nomesPersonagens.includes(p.nome) && !nomesSets.includes(p.nome);
+    });
+
+    const bookmarksNatureza = bookmarks.filter(function (p) {
+      return !nomesSets.includes(p.nome) && !nomesPersonagens.includes(p.nome);
+    });
+
     function formatarPreco(valor) {
       return "R$ " + valor.toFixed(2).replace(".", ",");
     }
@@ -272,12 +484,48 @@ menuPrincipal.querySelectorAll("a").forEach(function (link) {
         '<h3 class="nome">' + p.nome + '</h3>' +
         '<span class="preco">' + formatarPreco(p.preco) + '</span>' +
         '<span class="encomenda">Feito sob encomenda</span>' +
-        '<a class="pedir" href="https://wa.me/' + WHATSAPP + '?text=' + msg + '" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>' +
+        '<a class="pedir" href="https://wa.me/' + WHATSAPP + '?text=' + msg + '" target="_blank" rel="noopener noreferrer">Pedir pelo WhatsApp</a>' +
         '</div></article>';
     }
 
-    document.getElementById("grade-coasters").innerHTML = coasters.map(criarCard).join("");
-    document.getElementById("grade-bookmarks").innerHTML = bookmarks.map(criarCard).join("");
+    function preencher(id, lista) {
+      document.getElementById(id).innerHTML = lista.map(criarCard).join("");
+    }
+
+    function contagem(id, lista) {
+      document.getElementById(id).textContent =
+        lista.length + (lista.length === 1 ? " produto" : " produtos");
+    }
+
+    preencher("grade-coasters", coasters);
+    preencher("grade-natureza", bookmarksNatureza);
+    preencher("grade-personagens", bookmarksPersonagens);
+    preencher("grade-sets", bookmarksSets);
+
+    contagem("qtd-natureza", bookmarksNatureza);
+    contagem("qtd-personagens", bookmarksPersonagens);
+    contagem("qtd-sets", bookmarksSets);
+
+    /* Navegação entre telas */
+    function mostrarTela() {
+      const atual = location.hash.replace("#", "");
+      const telas = document.querySelectorAll(".view");
+      let achou = false;
+
+      telas.forEach(function (tela) {
+        const ativa = tela.dataset.view === atual;
+        tela.hidden = !ativa;
+        if (ativa) achou = true;
+      });
+
+      if (!achou) {
+        document.querySelector('.view[data-view=""]').hidden = false;
+      }
+      window.scrollTo(0, 0);
+    }
+
+    window.addEventListener("hashchange", mostrarTela);
+    mostrarTela();
   </script>
 </body>
 </html>
